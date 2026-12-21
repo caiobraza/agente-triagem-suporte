@@ -1,0 +1,12 @@
+[
+  {"id": 1, "categoria": "rede", "urgencia": "alta", "impacto": "alto"},
+  {"id": 2, "categoria": "acesso", "urgencia": "alta", "impacto": "baixo"},
+  {"id": 3, "categoria": "hardware", "urgencia": "alta", "impacto": "baixo"},
+  {"id": 4, "categoria": "software", "urgencia": "media", "impacto": "baixo"},
+  {"id": 5, "categoria": "hardware", "urgencia": "media", "impacto": "medio"},
+  {"id": 6, "categoria": "rede", "urgencia": "alta", "impacto": "baixo"},
+  {"id": 7, "categoria": "hardware", "urgencia": "baixa", "impacto": "baixo"},
+  {"id": 8, "categoria": "software", "urgencia": "alta", "impacto": "alto"},
+  {"id": 9, "categoria": "acesso", "urgencia": "media", "impacto": "baixo"},
+  {"id": 10, "categoria": "software", "urgencia": "baixa", "impacto": "baixo"}
+]

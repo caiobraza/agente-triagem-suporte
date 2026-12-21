@@ -1,0 +1,12 @@
+[
+  {"id": 1, "titulo": "Sem internet no setor financeiro", "descricao": "Ninguém do financeiro consegue acessar a internet desde as 8h. Preciso enviar o relatório de fechamento até às 15h.", "setor": "Financeiro"},
+  {"id": 2, "titulo": "Esqueci minha senha", "descricao": "Troquei de computador e não lembro a senha do Windows. Não consigo entrar para trabalhar.", "setor": "Atendimento"},
+  {"id": 3, "titulo": "Computador não liga", "descricao": "Aperto o botão e nada acontece, nem a luz acende. Já testei outra tomada.", "setor": "Produção"},
+  {"id": 4, "titulo": "Outlook travando", "descricao": "O Outlook fecha sozinho toda vez que tento abrir um anexo grande. Consigo trabalhar pelo webmail por enquanto.", "setor": "Comercial"},
+  {"id": 5, "titulo": "Impressora não imprime", "descricao": "A impressora do RH mostra erro de papel mesmo com a bandeja cheia. Precisamos imprimir contratos hoje.", "setor": "RH"},
+  {"id": 6, "titulo": "VPN não conecta de casa", "descricao": "Estou em home office e a VPN fica tentando conectar e cai. Sem ela não acesso o sistema interno.", "setor": "Suporte"},
+  {"id": 7, "titulo": "Monitor piscando", "descricao": "O monitor pisca de vez em quando, mas dá para trabalhar. Quando puderem, olhem por favor.", "setor": "Administrativo"},
+  {"id": 8, "titulo": "Sistema fora do ar para todos", "descricao": "O sistema de vendas parou para a loja inteira. Ninguém consegue registrar venda agora.", "setor": "Vendas"},
+  {"id": 9, "titulo": "Acesso negado à pasta compartilhada", "descricao": "Entrei no setor novo e não tenho permissão para abrir a pasta de documentos da equipe.", "setor": "Qualidade"},
+  {"id": 10, "titulo": "Excel muito lento", "descricao": "Planilhas grandes demoram minutos para abrir desde a atualização de ontem. Não é urgente, mas atrapalha.", "setor": "Financeiro"}
+]
