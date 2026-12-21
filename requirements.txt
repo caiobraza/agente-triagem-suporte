@@ -1,2 +1,3 @@
-# v1 roda só com a biblioteca padrão do Python.
-# Dependências futuras (LLM, LangGraph, ChromaDB, Streamlit) entram aqui.
+# O núcleo (src/) roda só com a biblioteca padrão do Python.
+# A tela web usa Streamlit:
+streamlit
