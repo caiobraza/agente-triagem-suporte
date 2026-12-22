@@ -47,3 +47,26 @@ Sem dependências externas (só biblioteca padrão do Python).
 - Relatório final do chamado (exportar a triagem)
 - Diagnóstico avançado: IP/gateway, CPU/memória
 - RAG com embeddings/ChromaDB (hoje a busca é TF-IDF)
+
+
+## Rodar no celular (Streamlit Community Cloud, grátis)
+
+O app publicado roda no servidor e abre no navegador do celular —
+não precisa instalar Python no aparelho.
+
+1. Acesse https://share.streamlit.io e entre com a conta do GitHub.
+2. **Create app** → repositório `caiobraza/agente-triagem-suporte`,
+   branch `main`, arquivo principal `app.py`.
+3. Em **Advanced settings → Secrets**, cole (com a sua chave real):
+
+   ```toml
+   GEMINI_API_KEY = "sua-chave-aqui"
+   ```
+
+   Sem a chave, o app funciona igual com as regras offline.
+4. **Deploy**. Ao terminar, abra o link gerado no celular e use
+   "Adicionar à tela inicial" para virar um atalho como app.
+
+Observação: no servidor, os diagnósticos de ping/DNS/disco testam o
+ambiente do servidor, não o seu aparelho — a triagem, a base de
+conhecimento, o SLA e a resposta sugerida funcionam normalmente.

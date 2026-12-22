@@ -9,7 +9,19 @@ Abre no navegador: cole um chamado (ou escolha um de exemplo) e veja a
 triagem completa — categoria, urgência, impacto, prioridade, SLA,
 diagnóstico, procedimento da base de conhecimento e resposta sugerida.
 """
+import os
+
 import streamlit as st
+
+# No Streamlit Community Cloud (celular/navegador), a chave vem dos
+# "Secrets" do app; localmente continua vindo do .env. Nunca grave a
+# chave no código nem no repositório.
+try:
+    _chave = st.secrets.get("GEMINI_API_KEY", "")
+except Exception:
+    _chave = ""
+if _chave and not os.environ.get("GEMINI_API_KEY"):
+    os.environ["GEMINI_API_KEY"] = _chave
 
 from src.grafo import USANDO_LANGGRAPH, executar
 from src.main import carregar_chamados
@@ -74,6 +86,16 @@ st.markdown(
         box-shadow: 0 0 18px rgba(139, 92, 246, .12);
     }
     .cartao h3 { color: #a5f3fc; margin-top: 0; }
+    /* Celular: cartões de métrica empilham e o botão ocupa a largura. */
+    @media (max-width: 640px) {
+        [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+        [data-testid="stHorizontalBlock"] > div {
+            flex: 1 1 42% !important; min-width: 42% !important;
+        }
+        .stButton > button { width: 100%; padding: .9rem 1rem; }
+        h1 { font-size: 1.55rem !important; }
+        .cartao { padding: 12px 14px; }
+    }
     </style>
     """,
     unsafe_allow_html=True,
