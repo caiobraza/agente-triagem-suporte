@@ -11,11 +11,9 @@ diagnóstico, procedimento da base de conhecimento e resposta sugerida.
 """
 import streamlit as st
 
-from src.base_conhecimento import buscar
-from src.diagnostico import diagnosticar
-from src.main import carregar_chamados, triar
+from src.grafo import USANDO_LANGGRAPH, executar
+from src.main import carregar_chamados
 from src.modelos import Chamado
-from src.resposta import gerar_resposta
 
 st.set_page_config(
     page_title="Triagem de Suporte N1", page_icon="🛠️", layout="wide"
@@ -93,6 +91,8 @@ st.sidebar.caption(
     "Sem chave ou com a API fora do ar, a triagem cai para as regras "
     "automaticamente — nada quebra."
 )
+motor = "LangGraph" if USANDO_LANGGRAPH else "executor simples"
+st.sidebar.caption(f"Fluxo dos agentes: classificar → diagnosticar → base → responder ({motor}).")
 
 exemplos = carregar_chamados()
 opcoes = ["— escrever um chamado novo —"] + [
@@ -117,11 +117,11 @@ if st.button("⚡ Triar chamado", type="primary"):
         st.stop()
 
     with st.spinner("Triando..."):
-        t = triar(chamado, usar_llm=usar_llm)
-        achados = buscar(chamado, limite=1)
-        artigo = achados[0]["artigo"] if achados else None
-        testes = diagnosticar(t.categoria.value)
-        resposta, origem = gerar_resposta(t, artigo, usar_llm=usar_llm)
+        estado = executar(chamado, usar_llm=usar_llm)
+        t = estado["triagem"]
+        testes = estado["testes"]
+        artigo = estado["artigo"]
+        resposta, origem = estado["resposta"], estado["origem_resposta"]
 
     col1, col2, col3, col4, col5 = st.columns(5)
     col1.metric("Categoria", t.categoria.value)

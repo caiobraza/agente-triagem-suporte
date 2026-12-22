@@ -4,7 +4,7 @@ Projeto prático em Python: agentes de IA para triagem de chamados de suporte
 técnico — classificação, diagnóstico, base de conhecimento (RAG) e
 priorização por SLA.
 
-## Estado atual (v6)
+## Estado atual (v7)
 
 - **Agente classificador** por regras de palavras-chave: categoria
   (rede, hardware, acesso, software), urgência e impacto, com justificativa
@@ -15,6 +15,10 @@ priorização por SLA.
 - **Classificador com LLM (Gemini)**: `python -m src.main --llm` classifica via API gratuita; sem chave ou com falha, cai para as regras. Chave no arquivo `.env` (ver `.env.example`).
 - **Base de conhecimento (RAG)**: 12 procedimentos de suporte N1 em `data/base_conhecimento.json`; busca por relevância (TF-IDF) sugere o procedimento certo junto da triagem.
 - **Agente de resposta**: escreve a primeira resposta ao usuário usando o procedimento da base como contexto interno; com `--llm` o Gemini escreve, sem chave/rede um modelo offline assume. Nunca expõe passos internos nem pede senha.
+- **Orquestração com LangGraph** (`src/grafo.py`): cada agente é um nó do
+  grafo — classificar → diagnosticar → buscar na base → responder — e o
+  estado viaja de nó em nó. Sem o LangGraph instalado, um executor
+  simples roda os mesmos nós na mesma ordem.
 - **Tela web (Streamlit)**: `app.py` mostra a triagem completa no navegador
   — chamado novo ou de exemplo, métricas de categoria/prioridade/SLA,
   diagnóstico, procedimento da base e resposta sugerida.
@@ -23,7 +27,7 @@ priorização por SLA.
 ## Como rodar
 
 ```bash
-pip install streamlit              # só para a tela web
+pip install streamlit langgraph    # tela web + orquestração em grafo
 streamlit run app.py               # abre a tela no navegador
 python -m src.main                 # triagem por regras
 python -m src.main --llm           # triagem com LLM (chave no .env)
@@ -32,6 +36,7 @@ python tests/test_diagnostico.py   # testes do diagnóstico
 python tests/test_base.py          # base de conhecimento: 10/10
 python tests/test_llm.py           # sem chave/timeout cai para as regras
 python tests/test_resposta.py      # resposta sugerida: 10/10
+python tests/test_grafo.py         # os 10 chamados atravessam o grafo
 ```
 
 O pacote já vem com o `.env` pronto (`GEMINI_API_KEY=`); é só colar a chave.
@@ -41,5 +46,4 @@ Sem dependências externas (só biblioteca padrão do Python).
 
 - Relatório final do chamado (exportar a triagem)
 - Diagnóstico avançado: IP/gateway, CPU/memória
-- Orquestração com LangGraph (agentes em grafo)
 - RAG com embeddings/ChromaDB (hoje a busca é TF-IDF)

@@ -1,3 +1,5 @@
 # O núcleo (src/) roda só com a biblioteca padrão do Python.
-# A tela web usa Streamlit:
+# A tela web usa Streamlit; a orquestração em grafo usa LangGraph
+# (sem ele, um executor simples roda os mesmos nós na mesma ordem).
 streamlit
+langgraph
